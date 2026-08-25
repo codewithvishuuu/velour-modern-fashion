@@ -36,6 +36,28 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local import source data (~34 MB raw CSVs + product images)
+/incoming/
+
+# internal QA/E2E tooling — not for public release
+/scripts/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# InsForge & AI agent skills
+.insforge
+.agent
+.agents
+.augment
+.claude
+.cline
+.github/copilot*
+.kilocode
+.qoder
+.qwen
+.roo
+.trae
+.windsurf
+

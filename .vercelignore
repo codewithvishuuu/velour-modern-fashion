@@ -1,0 +1,11 @@
+# Keep InsForge edge functions out of the frontend deployment.
+# They are deployed separately with `npx -y @insforge/cli functions deploy`.
+functions/
+
+# QA/debug/test scripts. Never used at runtime or during `next build`;
+# import-listings.mjs is a local data-import tool only.
+scripts/
+
+# Local import source data (CSVs + raw product images, ~34 MB).
+# Audit confirmed no runtime application code reads from it.
+incoming/
