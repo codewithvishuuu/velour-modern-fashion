@@ -149,7 +149,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
                       )}
                     </span>
                     <span>
-                      <span style={{ display: "block", fontSize: 13.5, fontWeight: 500 }}>
+                      <span style={{ display: "block", fontSize: 14, fontWeight: 500 }}>
                         {p.name}
                       </span>
                       <span style={{ display: "block", fontSize: 12, color: "var(--muted)" }}>

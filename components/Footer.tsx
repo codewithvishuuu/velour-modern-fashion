@@ -49,20 +49,20 @@ export default function Footer() {
             </p>
             <div className="footer__social">
               <a href="#" aria-label="VELOUR on Instagram">
-                <InstagramIcon size={18} />
+                <InstagramIcon size={24} />
               </a>
               <a href="#" aria-label="VELOUR on Facebook">
-                <FacebookIcon size={18} />
+                <FacebookIcon size={24} />
               </a>
               <a href="#" aria-label="VELOUR on Pinterest">
-                <PinterestIcon size={18} />
+                <PinterestIcon size={24} />
               </a>
             </div>
           </div>
 
           {COLUMNS.map((col) => (
             <nav key={col.title} className="footer__col" aria-label={col.title}>
-              <h4>{col.title}</h4>
+              <h3>{col.title}</h3>
               <ul>
                 {col.links.map((link) => (
                   <li key={`${col.title}-${link.label}`}>

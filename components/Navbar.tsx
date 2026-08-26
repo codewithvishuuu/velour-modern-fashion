@@ -10,7 +10,6 @@ import SearchOverlay from "./SearchOverlay"
 import CartDrawer from "./CartDrawer"
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
   { href: "/women", label: "Women" },
   { href: "/men", label: "Men" },
 ]

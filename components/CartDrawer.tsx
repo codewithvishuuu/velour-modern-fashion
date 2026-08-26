@@ -43,7 +43,7 @@ export default function CartDrawer({
         <div className="cart-drawer__head">
           <h2>
             Your Bag{" "}
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>
+            <span style={{ fontSize: 14, color: "var(--muted)" }}>
               {hydrated ? `(${count})` : ""}
             </span>
           </h2>

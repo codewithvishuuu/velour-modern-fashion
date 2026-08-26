@@ -24,7 +24,7 @@ export default async function HomePage() {
           <ScrollReveal className="section-head">
             <span className="eyebrow">The Collections</span>
             <h2 id="collections-title" className="section-title">
-              TWO WARDSROBES, ONE PHILOSOPHY
+              Two wardrobes, one philosophy
             </h2>
           </ScrollReveal>
         </div>
@@ -89,79 +89,84 @@ export default async function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* The Women's Edit */}
+      {/* The Women's Edit — image and CTA share one navigation target */}
       <section className="edit-split" aria-labelledby="womens-edit-title">
-        <div className="edit-split__inner">
-          <div className="edit-split__media">
-            <EditorialImage
-              src="/images/editorial/womens-edit.jpg"
-              alt="The Women's Edit — sculpted tailoring and soft knits"
-              sizes="(max-width: 767px) 100vw, 50vw"
-            />
+        <Link href="/women" className="edit-split__link">
+          <div className="edit-split__inner">
+            <div className="edit-split__media">
+              <EditorialImage
+                src="/images/editorial/womens-edit.jpg"
+                alt="The Women's Edit — sculpted tailoring and soft knits"
+                sizes="(max-width: 767px) 100vw, 50vw"
+              />
+            </div>
+            <ScrollReveal className="edit-split__text">
+              <span className="eyebrow">The Women&rsquo;s Edit</span>
+              <h2 id="womens-edit-title" className="edit-split__heading">
+                Soft structure,<br />quiet power
+              </h2>
+              <p className="edit-split__copy">
+                Coats that hold their line, knits that soften the silhouette. The
+                season&rsquo;s women&rsquo;s pieces are built to move between rooms without
+                raising their voice.
+              </p>
+              <span className="btn btn--dark">
+                <span>Shop Women</span>
+              </span>
+            </ScrollReveal>
           </div>
-          <ScrollReveal className="edit-split__text">
-            <span className="eyebrow">The Women&rsquo;s Edit</span>
-            <h2 id="womens-edit-title" className="edit-split__heading">
-              SOFT STRUCTURE,<br />QUIET POWER
-            </h2>
-            <p className="edit-split__copy">
-              Coats that hold their line, knits that soften the silhouette. The
-              season&rsquo;s women&rsquo;s pieces are built to move between rooms without
-              raising their voice.
-            </p>
-            <Link href="/women" className="btn btn--outline">
-              <span>Shop Women</span>
-            </Link>
-          </ScrollReveal>
-        </div>
+        </Link>
       </section>
 
-      {/* The Men's Edit */}
-      <section className="edit-split" aria-labelledby="mens-edit-title">
-        <div className="edit-split__inner">
-          <div className="edit-split__media">
-            <EditorialImage
-              src="/images/editorial/mens-edit.jpg"
-              alt="The Men's Edit — precise outerwear and refined essentials"
-              sizes="(max-width: 767px) 100vw, 50vw"
-            />
+      {/* The Men's Edit — image and CTA share one navigation target.
+          Flipped on tablet+ so consecutive editorial sections alternate. */}
+      <section className="edit-split edit-split--flip" aria-labelledby="mens-edit-title">
+        <Link href="/men" className="edit-split__link">
+          <div className="edit-split__inner">
+            <div className="edit-split__media">
+              <EditorialImage
+                src="/images/editorial/mens-edit.jpg"
+                alt="The Men's Edit — precise outerwear and refined essentials"
+                sizes="(max-width: 767px) 100vw, 50vw"
+              />
+            </div>
+            <ScrollReveal className="edit-split__text">
+              <span className="eyebrow">The Men&rsquo;s Edit</span>
+              <h2 id="mens-edit-title" className="edit-split__heading">
+                Precisely made,<br />easily worn
+              </h2>
+              <p className="edit-split__copy">
+                Outerwear with an exact shoulder, shirting with honest weight.
+                Menswear reduced to what works &mdash; and made to last well past the
+                season.
+              </p>
+              <span className="btn btn--dark">
+                <span>Shop Men</span>
+              </span>
+            </ScrollReveal>
           </div>
-          <ScrollReveal className="edit-split__text">
-            <span className="eyebrow">The Men&rsquo;s Edit</span>
-            <h2 id="mens-edit-title" className="edit-split__heading">
-              PRECISELY MADE,<br />EASILY WORN
-            </h2>
-            <p className="edit-split__copy">
-              Outerwear with an exact shoulder, shirting with honest weight.
-              Menswear reduced to what works &mdash; and made to last well past the
-              season.
-            </p>
-            <Link href="/men" className="btn btn--outline">
-              <span>Shop Men</span>
-            </Link>
-          </ScrollReveal>
-        </div>
+        </Link>
       </section>
 
       {/* The VELOUR Standard */}
       <section className="standard" aria-label="The VELOUR standard">
         <div className="standard__grid">
           <ScrollReveal className="standard__col">
-            <h3 className="standard__title">CONSIDERED DESIGN</h3>
+            <h3 className="standard__title">Considered design</h3>
             <p className="standard__body">
               Every piece begins as a pattern on paper — proportioned, tested
               and refined before a single metre of cloth is cut.
             </p>
           </ScrollReveal>
           <ScrollReveal className="standard__col">
-            <h3 className="standard__title">HONEST MATERIALS</h3>
+            <h3 className="standard__title">Honest materials</h3>
             <p className="standard__body">
               Wool, cotton, silk and linen from mills we know by name. Nothing
               synthetic pretending to be something it isn&rsquo;t.
             </p>
           </ScrollReveal>
           <ScrollReveal className="standard__col">
-            <h3 className="standard__title">MADE TO LAST</h3>
+            <h3 className="standard__title">Made to last</h3>
             <p className="standard__body">
               Repairs, advice and spare buttons for the life of the garment —
               because a wardrobe should outlast the season it arrived in.
@@ -213,7 +218,7 @@ export default async function HomePage() {
         <ScrollReveal className="story__text">
           <span className="eyebrow">Our philosophy</span>
           <h2 id="story-title" className="story__quote">
-            DESIGNED FOR THE EVERYDAY
+            Designed for the everyday
           </h2>
           <p className="story__body">
             VELOUR exists between occasions — the mornings, the meetings, the long way
@@ -221,7 +226,7 @@ export default async function HomePage() {
             after season: honest fabrics, precise cuts, nothing you have to think
             twice about.
           </p>
-          <Link href="/about" className="btn btn--outline">
+          <Link href="/about" className="btn btn--dark">
             <span>Discover VELOUR</span>
           </Link>
         </ScrollReveal>
@@ -229,7 +234,7 @@ export default async function HomePage() {
 
       {/* Shipping strip */}
       <section className="strip-promo" aria-label="Shipping offer">
-        <h3>COMPLIMENTARY SHIPPING</h3>
+        <h3>Complimentary shipping</h3>
         <p>On all orders over $75 — worldwide</p>
       </section>
 

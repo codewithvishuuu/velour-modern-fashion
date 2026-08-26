@@ -63,7 +63,7 @@ export default function Hero() {
       <div className="container hero__content">
         <div className="hero-enter" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
           <p className="hero__eyebrow">Autumn — Winter Collection</p>
-          <h1 className="hero__title">THE NEW STANDARD OF EVERYDAY</h1>
+          <h1 className="hero__title">The new standard of everyday</h1>
           <p className="hero__sub">
             Modern silhouettes. Refined essentials. Designed for now.
           </p>
@@ -71,7 +71,7 @@ export default function Hero() {
             <Link href="/women" className="btn btn--light">
               <span>Shop Women</span>
             </Link>
-            <Link href="/men" className="btn btn--ghost-light">
+            <Link href="/men" className="btn btn--light">
               <span>Shop Men</span>
             </Link>
           </div>
@@ -82,6 +82,23 @@ export default function Hero() {
         Scroll
         <span className="hero__scroll-line" />
       </div>
+
+      {/* Slide indicators — manual navigation for the auto-advancing
+          slideshow. Timing and crossfade behaviour are unchanged. */}
+      <nav className="hero__dots" aria-label="Hero slides">
+        {SLIDES.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            className="hero__dot"
+            aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === active ? "true" : undefined}
+            onClick={() => setActive(i)}
+          >
+            <span aria-hidden="true" />
+          </button>
+        ))}
+      </nav>
     </section>
   )
 }

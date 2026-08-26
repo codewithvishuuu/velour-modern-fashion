@@ -55,7 +55,7 @@ function NewsletterInner({
           <p className="serif" style={{ fontSize: 24 }}>
             Thank you — you&rsquo;re on the list.
           </p>
-          <p style={{ color: "var(--muted)", fontSize: 13.5 }}>
+          <p style={{ color: "var(--muted)", fontSize: 14 }}>
             Expect early access to new arrivals, editor edits and private sales.
           </p>
         </div>
@@ -63,7 +63,7 @@ function NewsletterInner({
         <>
           <span className="eyebrow">Newsletter</span>
           <h2 className="section-title" style={{ marginTop: 12 }}>
-            STAY IN THE LOOP
+            Stay in the loop
           </h2>
           <p style={{ color: "var(--muted)", marginTop: 14 }}>
             New arrivals, styling notes and members-only offers — a considered email,

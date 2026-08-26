@@ -288,13 +288,13 @@ export default function ProfilePage() {
   return (
     <div className="page-pad">
       <div className="container" style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
-        <nav className="breadcrumb" aria-label="Breadcrumb">
+        <nav className="breadcrumb" aria-label="Breadcrumb" style={{ marginBottom: "var(--space-6)" }}>
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">Profile</span>
         </nav>
 
-        <h1 className="listing-title">MY ACCOUNT</h1>
+        <h1 className="listing-title">My account</h1>
 
         {/* Account overview */}
         <div
@@ -303,15 +303,15 @@ export default function ProfilePage() {
             display: "flex",
             flexWrap: "wrap",
             gap: "16px 24px",
-            alignItems: "baseline",
+            alignItems: "center",
             justifyContent: "space-between",
           }}
         >
           <div>
-            <p className="cart-count-note" style={{ marginTop: 0 }}>
+            <p className="cart-count-note" style={{ marginTop: 0, textTransform: "none", letterSpacing: "0.04em" }}>
               {user.email}
             </p>
-            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
+            <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", marginTop: 4 }}>
               {user.emailVerified ? (
                 <span style={{ color: "var(--dark)", fontWeight: 500 }}>Verified</span>
               ) : (
@@ -349,20 +349,20 @@ export default function ProfilePage() {
             }}
           >
             <div>
-              <p style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--muted)" }}>
+              <p style={{ fontSize: "var(--text-xs)", letterSpacing: ".14em", textTransform: "uppercase", lineHeight: 1.2, color: "var(--muted)" }}>
                 Total orders
               </p>
               <p style={{ fontSize: 20, fontWeight: 500, marginTop: 4 }}>{totalOrders}</p>
             </div>
             <div>
-              <p style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--muted)" }}>
+              <p style={{ fontSize: "var(--text-xs)", letterSpacing: ".14em", textTransform: "uppercase", lineHeight: 1.2, color: "var(--muted)" }}>
                 Items purchased
               </p>
               <p style={{ fontSize: 20, fontWeight: 500, marginTop: 4 }}>{totalItems}</p>
             </div>
             {latestOrder && (
               <div>
-                <p style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--muted)" }}>
+                <p style={{ fontSize: "var(--text-xs)", letterSpacing: ".14em", textTransform: "uppercase", lineHeight: 1.2, color: "var(--muted)" }}>
                   Latest order
                 </p>
                 <p style={{ fontSize: 20, fontWeight: 500, marginTop: 4, textTransform: "capitalize" }}>
@@ -376,11 +376,11 @@ export default function ProfilePage() {
         {/* Personal information */}
         <section aria-labelledby="personal-h" style={{ marginTop: "clamp(36px, 5vw, 60px)" }}>
           <h2 id="personal-h" className="section-title" style={{ fontSize: "clamp(20px, 2.5vw, 28px)" }}>
-            PERSONAL INFORMATION
+            Personal information
           </h2>
 
           {saveSuccess && (
-            <p style={{ fontSize: 13, color: "var(--dark)", marginTop: 12 }} aria-live="polite">
+            <p style={{ fontSize: "var(--text-md)", color: "var(--dark)", marginTop: 12 }} aria-live="polite">
               Profile updated.
             </p>
           )}
@@ -424,7 +424,7 @@ export default function ProfilePage() {
                     outline: "none",
                     resize: "vertical",
                     fontFamily: "inherit",
-                    fontSize: 14,
+                    fontSize: "var(--text-md)",
                   }}
                   value={editAddress}
                   onChange={(e) => setEditAddress(e.target.value)}
@@ -440,7 +440,7 @@ export default function ProfilePage() {
               </div>
             </div>
           ) : (
-            <div style={{ marginTop: 20, maxWidth: 480, fontSize: 14, lineHeight: 1.8 }}>
+            <div style={{ marginTop: 20, maxWidth: 480, fontSize: "var(--text-md)", lineHeight: 1.8 }}>
               <p>
                 <strong>Name:</strong>{" "}
                 {(user.profile as { name?: string })?.name || "—"}
@@ -453,7 +453,7 @@ export default function ProfilePage() {
                 <strong>Address:</strong>{" "}
                 {(user.profile as { address?: string })?.address || "—"}
               </p>
-              <button className="btn btn--outline" style={{ marginTop: 12 }} onClick={startEditing}>
+              <button className="btn btn--outline" style={{ marginTop: 8 }} onClick={startEditing}>
                 <span>Edit</span>
               </button>
             </div>
@@ -463,7 +463,7 @@ export default function ProfilePage() {
         {/* Order history */}
         <section aria-labelledby="orders-h" style={{ marginTop: "clamp(40px, 6vw, 72px)" }}>
           <h2 id="orders-h" className="section-title" style={{ fontSize: "clamp(24px, 3vw, 34px)" }}>
-            ORDER HISTORY
+            Order history
           </h2>
 
           {ordersError && (
@@ -473,7 +473,7 @@ export default function ProfilePage() {
           )}
 
           {ordersLoading ? (
-            <p style={{ color: "var(--muted)", fontSize: 13, marginTop: 20 }}>Loading…</p>
+            <p style={{ color: "var(--muted)", fontSize: "var(--text-md)", marginTop: 20 }}>Loading…</p>
           ) : orders.length === 0 ? (
             <div className="empty-state">
               <h3>NO ORDERS YET</h3>
@@ -507,14 +507,14 @@ export default function ProfilePage() {
                         <h3
                           style={{
                             margin: 0,
-                            fontSize: 13,
+                            fontSize: "var(--text-md)",
                             letterSpacing: ".06em",
                             textTransform: "uppercase",
                           }}
                         >
                           Order #{order.id.slice(0, 8).toUpperCase()}
                         </h3>
-                        <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: 12 }}>
+                        <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: "var(--text-sm)" }}>
                           {new Date(order.created_at).toLocaleDateString("en-US", {
                             year: "numeric",
                             month: "short",
@@ -528,18 +528,26 @@ export default function ProfilePage() {
                           aria-label={`Payment status: ${isPaid ? "paid" : "unpaid"}`}
                           style={{
                             margin: "8px 0 0",
-                            fontSize: 10,
+                            fontSize: "var(--text-2xs)",
                             fontWeight: 700,
                             letterSpacing: ".18em",
                             textTransform: "uppercase",
-                            display: "inline-block",
-                            padding: "4px 10px",
-                            borderRadius: 999,
-                            border: `1px solid ${isPaid ? "var(--border)" : "#8a3b2e"}`,
-                            background: isPaid ? "transparent" : "rgba(138,59,46,0.08)",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 7,
                             color: isPaid ? "var(--muted)" : "#8a3b2e",
                           }}
                         >
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              width: 6,
+                              height: 6,
+                              borderRadius: "50%",
+                              flexShrink: 0,
+                              background: isPaid ? "rgba(22,19,15,0.35)" : "#8a3b2e",
+                            }}
+                          />
                           Payment: {isPaid ? "Paid" : "Unpaid"}
                         </p>
                       </div>
@@ -558,7 +566,7 @@ export default function ProfilePage() {
                               alignItems: "center",
                               padding: "10px 0",
                               borderBottom: "1px solid var(--border)",
-                              fontSize: 13,
+                              fontSize: "var(--text-md)",
                             }}
                           >
                             <span
@@ -582,7 +590,7 @@ export default function ProfilePage() {
                             </span>
                             <span style={{ flex: 1, minWidth: 0 }}>
                               <span style={{ fontWeight: 500 }}>{itemName(item)}</span>
-                              <span style={{ display: "block", color: "var(--muted)", fontSize: 12 }}>
+                              <span style={{ display: "block", color: "var(--muted)", fontSize: "var(--text-sm)" }}>
                                 Size {item.size} × {item.quantity}
                               </span>
                             </span>
@@ -590,7 +598,7 @@ export default function ProfilePage() {
                               <span style={{ display: "block" }}>
                                 {formatPrice(itemUnitPrice(item))}
                               </span>
-                              <span style={{ display: "block", color: "var(--muted)", fontSize: 12 }}>
+                              <span style={{ display: "block", color: "var(--muted)", fontSize: "var(--text-sm)" }}>
                                 {formatPrice(itemLineTotal(item))}
                               </span>
                             </span>
@@ -608,24 +616,21 @@ export default function ProfilePage() {
                             style={{
                               listStyle: "none",
                               display: "flex",
-                              gap: 6,
+                              gap: 18,
                               padding: 0,
                               margin: 0,
                               flexWrap: "wrap",
+                              alignItems: "center",
                             }}
                           >
                             {STATUS_FLOW.map((status) => (
                               <li
                                 key={status}
                                 style={{
-                                  fontSize: 10,
+                                  fontSize: "var(--text-2xs)",
                                   fontWeight: 600,
                                   letterSpacing: ".16em",
                                   textTransform: "uppercase",
-                                  padding: "5px 12px",
-                                  borderRadius: 999,
-                                  border: "1px solid var(--border)",
-                                  background: "transparent",
                                   color: "var(--muted)",
                                   textDecoration: "line-through",
                                   opacity: 0.55,
@@ -638,31 +643,39 @@ export default function ProfilePage() {
                           <p
                             role="status"
                             style={{
-                              fontSize: 11,
+                              fontSize: "var(--text-2xs)",
                               fontWeight: 700,
                               letterSpacing: ".18em",
                               textTransform: "uppercase",
                               marginTop: 12,
-                              padding: "8px 14px",
-                              display: "inline-block",
-                              border: "1px solid #8a3b2e",
-                              background: "rgba(138,59,46,0.08)",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 7,
                               color: "#8a3b2e",
-                              borderRadius: 999,
                             }}
                           >
+                            <span
+                              aria-hidden="true"
+                              style={{
+                                width: 6,
+                                height: 6,
+                                borderRadius: "50%",
+                                flexShrink: 0,
+                                background: "#8a3b2e",
+                              }}
+                            />
                             Cancelled
                           </p>
-                          <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 10 }}>
+                          <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", marginTop: 10 }}>
                             {cancelledStatusText(order)}
                           </p>
                           {order.cancellation_reason && (
-                            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
+                            <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", marginTop: 4 }}>
                               Cancellation reason: {order.cancellation_reason}
                             </p>
                           )}
                           {order.canceled_at && (
-                            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>
+                            <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", marginTop: 4 }}>
                               Cancelled on{" "}
                               {new Date(order.canceled_at).toLocaleDateString("en-US", {
                                 year: "numeric",
@@ -679,10 +692,11 @@ export default function ProfilePage() {
                             style={{
                               listStyle: "none",
                               display: "flex",
-                              gap: 6,
+                              gap: 18,
                               padding: 0,
                               margin: 0,
                               flexWrap: "wrap",
+                              alignItems: "center",
                             }}
                           >
                             {STATUS_FLOW.map((status, i) => {
@@ -693,26 +707,41 @@ export default function ProfilePage() {
                                   key={status}
                                   aria-current={current ? "step" : undefined}
                                   style={{
-                                    fontSize: 10,
-                                    fontWeight: 600,
+                                    fontSize: "var(--text-2xs)",
+                                    fontWeight: current ? 700 : 600,
                                     letterSpacing: ".16em",
                                     textTransform: "uppercase",
-                                    padding: "5px 12px",
-                                    borderRadius: 999,
-                                    border: `1px solid ${reached ? "var(--dark)" : "var(--border)"}`,
-                                    background: current ? "var(--dark)" : reached ? "rgba(22,19,15,0.06)" : "transparent",
-                                    color: current ? "var(--white)" : reached ? "var(--dark)" : "var(--muted)",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 7,
+                                    color: reached ? "var(--dark)" : "var(--muted)",
+                                    opacity: reached ? 1 : 0.55,
                                   }}
                                 >
+                                  <span
+                                    aria-hidden="true"
+                                    style={{
+                                      width: 6,
+                                      height: 6,
+                                      borderRadius: "50%",
+                                      flexShrink: 0,
+                                      background: current
+                                        ? "var(--dark)"
+                                        : reached
+                                          ? "rgba(22,19,15,0.35)"
+                                          : "transparent",
+                                      border: reached ? "none" : "1px solid var(--border)",
+                                    }}
+                                  />
                                   {status}
                                 </li>
                               )
                             })}
                           </ol>
-                          <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 10 }}>
+                          <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", marginTop: 10 }}>
                             {STATUS_DESCRIPTION[displayStatus(order)] ?? ""}
                           </p>
-                          <p style={{ fontSize: 12, color: "var(--muted)", fontStyle: "italic" }}>
+                          <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", fontStyle: "italic" }}>
                             {ESTIMATE[displayStatus(order)] ?? ""}
                           </p>
                         </>
@@ -731,22 +760,25 @@ export default function ProfilePage() {
                     >
                       <button
                         type="button"
-                        className="text-link"
-                        style={{ fontSize: 12 }}
+                        className="btn btn--dark"
+                        style={{
+                          fontSize: "var(--text-xs)",
+                          padding: "9px 18px",
+                          letterSpacing: ".14em",
+                        }}
                         onClick={() => setExpandedOrder(expandedOrder === order.id ? null : order.id)}
                         aria-expanded={expandedOrder === order.id}
                       >
-                        {expandedOrder === order.id ? "Hide order details" : "View order details"}
+                        <span>{expandedOrder === order.id ? "Hide order details" : "View order details"}</span>
                       </button>
                       {!isPaid && order.status === "pending" && (
                         <Link
                           href={`/payment/${order.id}`}
                           className="btn btn--dark"
                           style={{
-                            fontSize: 11,
+                            fontSize: "var(--text-xs)",
                             padding: "9px 18px",
                             letterSpacing: ".14em",
-                            textTransform: "uppercase",
                           }}
                         >
                           <span>Pay Now</span>
@@ -755,14 +787,9 @@ export default function ProfilePage() {
                       {CANCELABLE_STATUSES.has(order.status) && (
                         <button
                           type="button"
-                          className="btn btn--outline"
+                          className="text-link text-link--danger"
                           style={{
-                            fontSize: 11,
-                            padding: "9px 18px",
-                            letterSpacing: ".14em",
-                            textTransform: "uppercase",
-                            color: "#8a3b2e",
-                            borderColor: "rgba(138,59,46,0.45)",
+                            minHeight: 48,
                           }}
                           onClick={() => {
                             setCancelTarget(order)
@@ -771,7 +798,7 @@ export default function ProfilePage() {
                             setCancelError("")
                           }}
                         >
-                          <span>Cancel Order</span>
+                          Cancel order
                         </button>
                       )}
                     </div>
@@ -782,7 +809,7 @@ export default function ProfilePage() {
                           marginTop: 14,
                           padding: "16px 0 0",
                           borderTop: "1px solid var(--border)",
-                          fontSize: 13,
+                          fontSize: "var(--text-md)",
                           lineHeight: 1.8,
                         }}
                       >
@@ -880,12 +907,12 @@ export default function ProfilePage() {
               <h2 id="cancel-modal-title" style={{ fontSize: "clamp(20px, 2.5vw, 26px)" }}>
                 Cancel this order?
               </h2>
-              <p id="cancel-modal-desc" style={{ fontSize: 13, color: "var(--muted)", marginTop: 10 }}>
+              <p id="cancel-modal-desc" style={{ fontSize: "var(--text-md)", color: "var(--muted)", marginTop: 10 }}>
                 Are you sure you want to cancel this order? This action cannot be undone.
               </p>
 
               {(cancelTarget.status === "paid" || derivePaymentStatus(cancelTarget) === "paid") && (
-                <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 8 }}>
+                <p style={{ fontSize: "var(--text-sm)", color: "var(--muted)", marginTop: 8 }}>
                   Your order has been paid. It will be marked cancelled, and refund handling
                   will be available once payment refunds are integrated.
                 </p>

@@ -15,6 +15,13 @@
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-inter), Inter, "Helvetica Neue", Arial, sans-serif;
 
+  /* Type scale — tiny meta / labels / captions / secondary / body */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-base: 16px;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -56,7 +63,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.65;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -101,7 +108,7 @@ input,
 select,
 textarea {
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-md);
   color: inherit;
 }
 
@@ -109,11 +116,18 @@ textarea {
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.16em;
   color: var(--muted);
+}
+
+/* Editorial split / story section labels — one small step up so they scan
+   as section markers without competing with the heading beneath. */
+.edit-split__text .eyebrow,
+.story__text .eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .serif {
@@ -178,10 +192,9 @@ textarea {
   gap: 10px;
   min-height: 48px;
   padding: 14px 34px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0.16em;
   overflow: hidden;
   transition: color 0.35s var(--ease), box-shadow 0.35s var(--ease);
   white-space: nowrap;
@@ -301,7 +314,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -315,21 +328,44 @@ textarea {
   transform: translateX(5px);
 }
 
+/* Destructive quiet action — underline keeps it clearly interactive
+   so colour is never the only affordance. */
+.text-link--danger {
+  color: #8a3b2e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(138, 59, 46, 0.45);
+  transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease);
+}
+
+.text-link--danger:hover {
+  color: #63291f;
+  text-decoration-color: currentColor;
+}
+
 /* ---------- Announcement bar ---------- */
 
 .announcement {
   background: var(--dark);
   color: rgba(250, 248, 245, 0.92);
   text-align: center;
-  font-size: 10.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
   padding: 10px var(--gutter);
   overflow: hidden;
   max-height: 40px;
+  white-space: nowrap;
   opacity: 1;
   transition: max-height 0.4s var(--ease), opacity 0.4s var(--ease),
     padding 0.4s var(--ease);
+}
+
+@media (max-width: 379px) {
+  .announcement {
+    white-space: normal;
+    line-height: 1.4;
+  }
 }
 
 .navbar--solid .announcement {
@@ -387,7 +423,7 @@ textarea {
 .navbar__links {
   display: flex;
   gap: var(--space-6);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -430,7 +466,7 @@ textarea {
   background: var(--dark);
   color: var(--white);
   border-radius: 999px;
-  font-size: 9.5px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   line-height: 16px;
   text-align: center;
@@ -554,7 +590,7 @@ textarea {
 
 .drawer__nav a small {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
@@ -565,7 +601,7 @@ textarea {
   margin-top: auto;
   padding: 24px 28px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
   letter-spacing: 0.08em;
 }
@@ -642,7 +678,7 @@ textarea {
 }
 
 .search-label {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -659,7 +695,7 @@ textarea {
 .search-chip {
   border: 1px solid var(--border);
   padding: 9px 18px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.06em;
   transition: background 0.3s var(--ease), color 0.3s var(--ease),
     border-color 0.3s var(--ease);
@@ -679,7 +715,7 @@ textarea {
 
 .search-empty {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-md);
   padding: 8px 0 24px;
 }
 
@@ -717,12 +753,18 @@ textarea {
 .hero__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 8, 6, 0.38) 0%,
-    rgba(10, 8, 6, 0.12) 45%,
-    rgba(10, 8, 6, 0.55) 100%
-  );
+  background:
+    radial-gradient(
+      120% 90% at 50% 100%,
+      rgba(10, 8, 6, 0.55) 0%,
+      rgba(10, 8, 6, 0) 60%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(10, 8, 6, 0.42) 0%,
+      rgba(10, 8, 6, 0.2) 45%,
+      rgba(10, 8, 6, 0.66) 100%
+    );
 }
 
 .hero__content {
@@ -736,14 +778,14 @@ textarea {
   color: var(--white);
   text-align: center;
   align-items: center;
+  text-shadow: 0 1px 22px rgba(10, 8, 6, 0.45), 0 1px 4px rgba(10, 8, 6, 0.3);
 }
 
 .hero__eyebrow {
-  font-size: 11px;
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  opacity: 0.85;
+  letter-spacing: 0.3em;
+  opacity: 0.9;
   margin-bottom: 22px;
 }
 
@@ -758,7 +800,7 @@ textarea {
 }
 
 .hero__sub {
-  font-size: clamp(14px, 1.6vw, 17px);
+  font-size: clamp(14px, 1.6vw, 16px);
   letter-spacing: 0.04em;
   opacity: 0.88;
   max-width: 52ch;
@@ -768,7 +810,7 @@ textarea {
 
 .hero__ctas {
   display: flex;
-  gap: 14px;
+  gap: var(--space-5);
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -809,16 +851,54 @@ textarea {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  font-size: 9.5px;
-  letter-spacing: 0.3em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.92;
+}
+
+/* Slide indicators — compact dots inside generous hit areas. Active state
+   uses fill + scale so colour is never the only signal. */
+.hero__dots {
+  position: absolute;
+  bottom: 32px;
+  right: var(--gutter);
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+}
+
+.hero__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.hero__dot span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.hero__dot:hover span {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.hero__dot[aria-current="true"] span {
+  background: var(--white);
+  transform: scale(1.3);
 }
 
 .hero__scroll-line {
-  width: 1px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.5);
+  width: 2px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.8);
   overflow: hidden;
   position: relative;
 }
@@ -881,8 +961,9 @@ textarea {
 .duo__caption {
   position: absolute;
   z-index: 2;
-  left: clamp(24px, 4vw, 56px);
-  bottom: clamp(24px, 4vw, 52px);
+  left: clamp(28px, 5vw, 64px);
+  right: clamp(28px, 5vw, 64px);
+  bottom: clamp(32px, 6vw, 64px);
   color: var(--white);
 }
 
@@ -902,12 +983,27 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 16px;
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-  padding-bottom: 5px;
+  margin-top: 20px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  padding: 11px 22px;
+  /* Translucent dark base keeps the label readable over light image
+     regions; the panel hover/focus still fills it solid white. */
+  background: rgba(10, 8, 6, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+/* The whole panel is the link — fill the CTA chip on hover/focus of the
+   panel, mirroring the existing btn--ghost-light hover behaviour. */
+.duo-panel:hover .duo__cta,
+.duo-panel:focus-visible .duo__cta {
+  background: var(--white);
+  color: var(--dark);
 }
 
 @media (min-width: 768px) {
@@ -973,7 +1069,7 @@ textarea {
 }
 
 .badge {
-  font-size: 9.5px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1017,7 +1113,7 @@ textarea {
   z-index: 2;
   background: rgba(250, 248, 245, 0.96);
   color: var(--dark);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1048,7 +1144,7 @@ textarea {
     background: rgba(250, 248, 245, 0.96);
     color: var(--dark);
     box-shadow: 0 2px 12px rgba(22, 19, 15, 0.14);
-    font-size: 10px;
+    font-size: var(--text-2xs);
   }
 }
 
@@ -1057,14 +1153,14 @@ textarea {
 }
 
 .pcard__name {
-  font-size: 13.5px;
+  font-size: var(--text-md);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.4;
 }
 
 .pcard__cat {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
   letter-spacing: 0.08em;
   margin-top: 3px;
@@ -1075,13 +1171,13 @@ textarea {
   align-items: baseline;
   gap: 10px;
   margin-top: 8px;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 .pcard__compare {
   color: var(--muted);
   text-decoration: line-through;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 /* ---------- Product grid ---------- */
@@ -1247,17 +1343,17 @@ textarea {
 }
 
 .promo__sub {
-  font-size: 12px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
   opacity: 0.85;
+  text-shadow: 0 1px 12px rgba(10, 8, 6, 0.55);
 }
 
 .strip-promo {
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding: clamp(36px, 5vw, 56px) var(--gutter);
+  padding: clamp(20px, 3vw, 32px) var(--gutter);
   text-align: center;
 }
 
@@ -1268,9 +1364,8 @@ textarea {
 }
 
 .strip-promo p {
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
   color: var(--muted);
   margin-top: 10px;
 }
@@ -1346,18 +1441,29 @@ textarea {
 
 .newsletter__form {
   display: flex;
-  border-bottom: 1px solid var(--foreground);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 36px;
 }
 
 .newsletter__form input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  padding: 16px 4px;
-  font-size: 14px;
+  flex: 1 1 300px;
+  width: 100%;
+  max-width: 400px;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  padding: 14px 18px;
+  font-size: var(--text-md);
   outline: none;
   letter-spacing: 0.03em;
+  transition: border-color 0.25s var(--ease);
+}
+
+.newsletter__form input:focus {
+  border-color: var(--foreground);
 }
 
 .newsletter__form input::placeholder {
@@ -1365,21 +1471,36 @@ textarea {
 }
 
 .newsletter__submit {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 34px;
+  background: var(--dark);
+  color: var(--white);
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  padding: 0 8px;
   transition: opacity 0.25s var(--ease);
 }
 
 .newsletter__submit:hover {
-  opacity: 0.6;
+  opacity: 0.85;
+}
+
+@media (max-width: 560px) {
+  .newsletter__form input {
+    flex-basis: 100%;
+  }
+  .newsletter__submit {
+    width: 100%;
+  }
 }
 
 .newsletter__msg {
   margin-top: 16px;
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   letter-spacing: 0.04em;
 }
 
@@ -1414,7 +1535,7 @@ textarea {
 }
 
 .breadcrumb {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1444,7 +1565,7 @@ textarea {
 
 .listing-count {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-top: 18px;
@@ -1478,7 +1599,7 @@ textarea {
 .pill {
   border: 1px solid var(--border);
   padding: 8px 18px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1501,7 +1622,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1513,7 +1634,7 @@ textarea {
   border: none;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2316130f' fill='none' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right center;
   padding-right: 20px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
@@ -1629,7 +1750,7 @@ textarea {
 }
 
 .pdp__cat {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1658,11 +1779,11 @@ textarea {
 .pdp__compare {
   color: var(--muted);
   text-decoration: line-through;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .pdp__save {
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1684,7 +1805,7 @@ textarea {
 .option-block__head {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1702,7 +1823,7 @@ textarea {
   height: 44px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.1em;
   transition: all 0.25s var(--ease);
 }
@@ -1718,7 +1839,7 @@ textarea {
 }
 
 .size-error {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: #8a3b2e;
   margin-top: 10px;
   animation: fade-up 0.3s var(--ease-lux);
@@ -1751,7 +1872,7 @@ textarea {
 .qty-stepper span {
   min-width: 40px;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 .pdp__actions {
@@ -1779,7 +1900,7 @@ textarea {
   justify-content: space-between;
   align-items: center;
   padding: 16px 0;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1787,7 +1908,7 @@ textarea {
 
 .pdp__meta-body {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: var(--text-md);
   padding-bottom: 18px;
   max-width: 56ch;
 }
@@ -1889,7 +2010,7 @@ textarea {
 
 .cart-count-note {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-top: 6px;
@@ -1902,7 +2023,7 @@ textarea {
 }
 
 .shipping-meter p {
-  font-size: 13px;
+  font-size: var(--text-md);
   letter-spacing: 0.02em;
 }
 
@@ -1943,12 +2064,12 @@ textarea {
 }
 
 .cart-line__name {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 500;
 }
 
 .cart-line__attr {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
   margin-top: 4px;
   letter-spacing: 0.04em;
@@ -1968,7 +2089,7 @@ textarea {
 }
 
 .cart-line__remove {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1991,11 +2112,11 @@ textarea {
 
 .cart-line__qty .qty-stepper span {
   min-width: 28px;
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 
 .cart-line__price {
-  font-size: 14px;
+  font-size: var(--text-md);
   text-align: right;
 }
 
@@ -2017,7 +2138,7 @@ textarea {
 .summary-row {
   display: flex;
   justify-content: space-between;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   padding: 9px 0;
   color: var(--muted);
 }
@@ -2027,7 +2148,7 @@ textarea {
   margin-top: 12px;
   padding-top: 18px;
   color: var(--foreground);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
@@ -2036,7 +2157,7 @@ textarea {
 }
 
 .summary__note {
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
   text-align: center;
   margin-top: 14px;
@@ -2074,7 +2195,7 @@ textarea {
 }
 
 .checkout-section > p {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2094,7 +2215,7 @@ textarea {
 
 .field label {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2109,7 +2230,7 @@ textarea {
   border: 1px solid var(--border);
   background: var(--white);
   padding: 0 14px;
-  font-size: 14px;
+  font-size: var(--text-md);
   outline: none;
   transition: border-color 0.25s var(--ease);
   border-radius: 0;
@@ -2132,7 +2253,7 @@ textarea {
 }
 
 .field-error {
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   color: #8a3b2e;
   margin-top: 6px;
   letter-spacing: 0.02em;
@@ -2141,7 +2262,7 @@ textarea {
 .demo-note {
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--muted);
   letter-spacing: 0.04em;
   padding: 12px 16px;
@@ -2172,7 +2293,7 @@ textarea {
 }
 
 .order-confirm__num {
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2201,7 +2322,7 @@ textarea {
 .auth-tab {
   flex: 1;
   padding: 14px 0;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -2238,7 +2359,7 @@ textarea {
   gap: 14px;
   margin: 4px 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0.25em;
 }
@@ -2252,7 +2373,7 @@ textarea {
 }
 
 .auth-footnote {
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   color: var(--muted);
   text-align: center;
   margin-top: 20px;
@@ -2261,14 +2382,14 @@ textarea {
 .auth-footnote button {
   text-decoration: underline;
   text-underline-offset: 3px;
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 
 .auth-success {
   text-align: center;
   color: var(--muted);
   padding: 12px 0;
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 /* ---------- Static pages ---------- */
@@ -2329,7 +2450,7 @@ textarea {
 }
 
 .contact-info-list dt {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -2338,7 +2459,7 @@ textarea {
 
 .contact-info-list dd {
   margin-top: 6px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 /* ---------- Footer ---------- */
@@ -2395,7 +2516,7 @@ textarea {
 }
 
 .footer__tagline {
-  font-size: 13px;
+  font-size: var(--text-md);
   color: rgba(250, 248, 245, 0.55);
   margin-top: 14px;
   max-width: 30ch;
@@ -2403,21 +2524,36 @@ textarea {
 
 .footer__social {
   display: flex;
-  gap: 18px;
+  gap: 24px;
   margin-top: 24px;
 }
 
+/* Icon glyphs sit flush on the brand column's content edge so the group
+   reads as part of the footer grid; an expanded ::after hit area keeps
+   each link comfortably tappable (~44px) without extra layout footprint. */
 .footer__social a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
   opacity: 0.75;
   transition: opacity 0.25s var(--ease);
+}
+
+.footer__social a::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
 
 .footer__social a:hover {
   opacity: 1;
 }
 
-.footer__col h4 {
-  font-size: 11px;
+.footer__col h3 {
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -2432,7 +2568,7 @@ textarea {
 }
 
 .footer__col a {
-  font-size: 13.5px;
+  font-size: var(--text-md);
   color: rgba(250, 248, 245, 0.66);
   transition: color 0.25s var(--ease);
 }
@@ -2449,7 +2585,7 @@ textarea {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  font-size: 11.5px;
+  font-size: 13px;
   color: rgba(250, 248, 245, 0.45);
   letter-spacing: 0.08em;
 }
@@ -2473,7 +2609,7 @@ textarea {
 .toast {
   background: var(--dark);
   color: var(--white);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   letter-spacing: 0.06em;
   padding: 14px 22px;
   display: flex;
@@ -2580,13 +2716,13 @@ textarea {
 
 .cart-drawer__empty p {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .cart-drawer__subtotal {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 500;
   margin-bottom: 16px;
 }
@@ -2659,7 +2795,7 @@ textarea {
   background: var(--dark);
   color: var(--white);
   padding: 10px 18px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   letter-spacing: 0.1em;
   transition: top 0.3s var(--ease);
 }
@@ -2778,6 +2914,26 @@ textarea {
   border-top: 1px solid var(--border);
 }
 
+/* The whole editorial split is one link — image and CTA share a single
+   navigation target, matching the duo-panel interaction model. */
+.edit-split__link {
+  display: block;
+  color: inherit;
+}
+
+/* Extend the btn--dark hover inversion to the entire linked region so
+   hovering or focusing anywhere on the panel activates the CTA affordance. */
+.edit-split__link:hover .btn::before,
+.edit-split__link:focus-visible .btn::before {
+  transform: scaleX(1);
+}
+
+.edit-split__link:hover .btn--dark,
+.edit-split__link:focus-visible .btn--dark {
+  color: var(--dark);
+  box-shadow: inset 0 0 0 1px var(--dark);
+}
+
 .edit-split__inner {
   display: grid;
   grid-template-columns: 1fr;
@@ -2836,7 +2992,22 @@ textarea {
     align-items: stretch;
   }
   .edit-split__text {
-    padding: clamp(48px, 6vw, 110px);
+    /* Mirrored composition: generous inset beside the imagery while the
+       outer edge sits on the site's shared --gutter grid line, so both
+       editorial text blocks read as intentional mirror images.
+       Women's Edit — text right of image. */
+    padding: clamp(48px, 6vw, 110px) var(--gutter) clamp(48px, 6vw, 110px)
+      clamp(40px, 5.5vw, 96px);
+  }
+  /* Men's Edit — flipped variant mirrors the inset system exactly. */
+  .edit-split--flip .edit-split__text {
+    padding: clamp(48px, 6vw, 110px) clamp(40px, 5.5vw, 96px) clamp(48px, 6vw, 110px)
+      var(--gutter);
+  }
+  /* Visual alternation only — DOM order (image → text) is preserved so the
+     mobile stack and screen-reader flow stay natural. */
+  .edit-split--flip .edit-split__media {
+    order: 2;
   }
 }
 
@@ -2854,7 +3025,7 @@ textarea {
 }
 
 .standard__col {
-  padding: clamp(36px, 6vw, 72px) var(--gutter);
+  padding: clamp(44px, 7vw, 88px) var(--gutter);
   text-align: center;
 }
 
@@ -2873,7 +3044,7 @@ textarea {
   color: var(--muted);
   max-width: 34ch;
   margin: 14px auto 0;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 
 @media (min-width: 768px) {
@@ -2927,6 +3098,18 @@ textarea {
 
 .promo--campaign {
   min-height: clamp(480px, 72vh, 780px);
+}
+
+/* Winter Sale sits over a busy store-interior photo — concentrate the
+   scrim behind the centred text block instead of darkening uniformly,
+   so the imagery stays visible at the edges. */
+.promo--campaign .promo__bg::after {
+  background: radial-gradient(
+    100% 80% at 50% 52%,
+    rgba(10, 8, 6, 0.7) 0%,
+    rgba(10, 8, 6, 0.4) 55%,
+    rgba(10, 8, 6, 0.42) 100%
+  );
 }
 
 /* ---------- Homepage layout fixes ---------- */

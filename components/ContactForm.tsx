@@ -27,7 +27,7 @@ export default function ContactForm() {
     <div className="summary" style={{ background: "var(--surface)" }}>
       <h3 style={{ marginBottom: 24 }}>Send a message</h3>
       {sent ? (
-        <p style={{ fontSize: 15 }} role="status">
+        <p style={{ fontSize: 16 }} role="status">
           Thank you — your message is with our client care team. We reply within one
           business day.
         </p>

@@ -20,16 +20,6 @@ Live website: **https://n5qeuai3.insforge.site**
 | ![Product detail](docs/screenshots/detail.png) | ![Cart](docs/screenshots/cart.png) |
 | *Product detail* | *Cart with free-shipping meter* |
 
-<p align="center">
-  <img src="docs/screenshots/checkout.png" alt="Checkout" width="600"><br>
-  <em>Checkout with server-computed order summary</em>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/mobile-homepage.png" alt="Mobile homepage" width="300"><br>
-  <em>Mobile — fully responsive from 360px to 2560px</em>
-</p>
-
 ---
 
 ## Features
