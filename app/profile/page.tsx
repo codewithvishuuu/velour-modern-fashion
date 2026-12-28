@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth"
-import { insforge } from "@/lib/insforge"
+import { supabase } from "@/lib/supabase"
 import { formatPrice } from "@/lib/format"
 import { PRODUCTS } from "@/lib/catalogue"
 import { sendCancellationEmailAction } from "@/lib/email-actions"
@@ -147,7 +147,7 @@ export default function ProfilePage() {
   useEffect(() => {
     if (!user) return
     let cancelled = false
-    insforge.database
+    supabase
       .from("orders")
       .select("*")
       .order("created_at", { ascending: false })
@@ -220,7 +220,7 @@ export default function ProfilePage() {
     setCancelling(true)
     setCancelError("")
     try {
-      const { error } = await insforge.database
+      const { error } = await supabase
         .from("orders")
         .update({
           status: "cancelled",

@@ -1,11 +1,10 @@
-# Keep InsForge edge functions out of the frontend deployment.
-# They are deployed separately with `npx -y @insforge/cli functions deploy`.
-functions/
+# Supabase SQL (schema/seed) is applied in Supabase, not bundled with the
+# Next.js deployment.
+supabase/
 
-# QA/debug/test scripts. Never used at runtime or during `next build`;
-# import-listings.mjs is a local data-import tool only.
+# Local QA/debug/test scripts. Never used at runtime or during `next build`.
 scripts/
 
 # Local import source data (CSVs + raw product images, ~34 MB).
-# Audit confirmed no runtime application code reads from it.
+# No runtime application code reads from it.
 incoming/

@@ -8,7 +8,7 @@
 //  - Inline CSS only (email-client safe), mobile-first, max-width 600px.
 //  - Lightweight: no external fonts, no tracking pixels, no JS.
 //  - Product images are included ONLY when the URL is publicly accessible
-//    (the InsForge product-images bucket is public-read). Private payment
+//    (the Supabase product-images bucket is public-read). Private payment
 //    receipt URLs are never embedded.
 
 export interface OrderEmailItem {
@@ -89,6 +89,12 @@ function escapeHtml(value: unknown): string {
 // Shared shell
 // ---------------------------------------------------------------------------
 
+
+/** Public app origin used for links inside emails. */
+function appBase(): string {
+  return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/+$/, "")
+}
+
 interface BaseEmailOptions {
   /** Short title shown in the <title> and preheader. */
   preheader: string
@@ -124,11 +130,11 @@ function baseLayout({ preheader, body }: BaseEmailOptions): string {
               <td align="center" style="padding:28px 24px;background-color:#16130f;">
                 <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.14em;color:#c9bdaa;line-height:1.8;">
                   VELOUR · Premium modern fashion<br/>
-                  <a href="https://n5qeuai3.insforge.site/women" style="color:#e4ddd3;text-decoration:none;">Shop Women</a>
+                  <a href="${appBase()}/women" style="color:#e4ddd3;text-decoration:none;">Shop Women</a>
                   &nbsp;·&nbsp;
-                  <a href="https://n5qeuai3.insforge.site/men" style="color:#e4ddd3;text-decoration:none;">Shop Men</a>
+                  <a href="${appBase()}/men" style="color:#e4ddd3;text-decoration:none;">Shop Men</a>
                   &nbsp;·&nbsp;
-                  <a href="https://n5qeuai3.insforge.site/profile" style="color:#e4ddd3;text-decoration:none;">Your Account</a>
+                  <a href="${appBase()}/profile" style="color:#e4ddd3;text-decoration:none;">Your Account</a>
                   <br/>
                   <span style="color:#8a8172;">You are receiving this because you recently used your VELOUR account.</span>
                 </div>
@@ -231,7 +237,7 @@ export function orderConfirmationEmail(order: OrderEmailData): { subject: string
     <tr><td style="padding:0 24px;">${itemsTable(order.items ?? [])}</td></tr>
     <tr><td style="padding:0 24px;">${summaryRows(order)}</td></tr>
     <tr><td style="padding:0 24px;">${shippingAddressBlock(order)}</td></tr>
-    <tr><td style="padding:0 24px 8px;">${primaryButton("https://n5qeuai3.insforge.site/profile", "View Your Order")}</td></tr>
+    <tr><td style="padding:0 24px 8px;">${primaryButton(`${appBase()}/profile`, "View Your Order")}</td></tr>
     <tr>
       <td style="padding:0 24px 28px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#8a8172;line-height:1.7;">
         If you have any questions about your order, simply reply to this email and our team will be happy to help.
@@ -269,7 +275,7 @@ export function orderCancellationEmail(order: OrderEmailData): { subject: string
     </tr>
     <tr><td style="padding:0 24px;">${itemsTable(order.items ?? [])}</td></tr>
     <tr><td style="padding:0 24px;">${summaryRows(order)}</td></tr>
-    <tr><td style="padding:0 24px 8px;">${primaryButton("https://n5qeuai3.insforge.site/profile", "View Order History")}</td></tr>
+    <tr><td style="padding:0 24px 8px;">${primaryButton(`${appBase()}/profile`, "View Order History")}</td></tr>
     <tr>
       <td style="padding:0 24px 28px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#8a8172;line-height:1.7;">
         If you didn&rsquo;t request this cancellation, please contact us right away.
@@ -337,7 +343,7 @@ export function abandonedCartReminderEmail(input: {
         </table>
       </td>
     </tr>
-    <tr><td style="padding:0 24px 8px;">${primaryButton("https://n5qeuai3.insforge.site/cart", "Return to Your Bag")}</td></tr>
+    <tr><td style="padding:0 24px 8px;">${primaryButton(`${appBase()}/cart`, "Return to Your Bag")}</td></tr>
     <tr>
       <td style="padding:0 24px 28px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#8a8172;line-height:1.7;">
         No pressure — these reminders are just a courtesy. You can clear your bag anytime, and we&rsquo;ll stop writing.

@@ -10,7 +10,10 @@ import {
   useState,
   type ReactNode,
 } from "react"
+import type { User } from "@supabase/supabase-js"
 import { signOutAction, updateProfileAction } from "./auth-actions"
+import { supabase } from "./supabase"
+
 interface AuthUser {
   id: string
   email: string
@@ -34,61 +37,33 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-function mapUser(sdkUser: {
-  id: string
-  email: string
-  emailVerified?: boolean
-  createdAt?: string
-  profile?: Record<string, unknown> | null
-}): AuthUser {
+function mapUser(user: User): AuthUser {
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>
   return {
-    id: sdkUser.id,
-    email: sdkUser.email,
-    emailVerified: sdkUser.emailVerified ?? false,
-    createdAt: sdkUser.createdAt ?? "",
-    profile: sdkUser.profile
-      ? {
-          name: (sdkUser.profile.name as string) ?? undefined,
-          phone: (sdkUser.profile.phone as string) ?? undefined,
-          address: (sdkUser.profile.address as string) ?? undefined,
-          ...sdkUser.profile,
-        }
-      : null,
+    id: user.id,
+    email: user.email ?? "",
+    emailVerified: Boolean(user.email_confirmed_at ?? user.confirmed_at),
+    createdAt: user.created_at ?? "",
+    profile: {
+      name: (meta.name ?? meta.full_name) as string | undefined,
+      phone: meta.phone as string | undefined,
+      address: meta.address as string | undefined,
+      ...meta,
+    },
   }
 }
 
-// Restore the session through the app's own `/api/auth/refresh` route. That
-// route (createRefreshAuthRouter) reads the httpOnly `insforge_refresh_token`
-// cookie on this app's domain, exchanges it for a fresh session on the
-// InsForge backend, writes the new auth cookies here, and returns the current
-// user. Because it is same-origin, the httpOnly cookie is actually sent — the
-// SDK browser client's auth.getCurrentUser() instead attempts a cross-origin
-// refresh against the backend origin, where the app-domain cookie never
-// arrives, so its refresh fails and the user appears logged out on reload.
+// Restore the session through the Supabase browser client. @supabase/ssr
+// stores the session in app-domain cookies and validates it with Supabase Auth.
 async function restoreSession(): Promise<AuthUser | null> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 15000)
   try {
-    const res = await fetch("/api/auth/refresh", {
-      method: "POST",
-      credentials: "include",
-      headers: { Accept: "application/json" },
-      signal: controller.signal,
-    })
-    if (!res.ok) return null
-    const body = (await res.json().catch(() => null)) as {
-      user?: AuthUser
-      accessToken?: string
-    } | null
-    if (!body?.user) return null
-    return mapUser(body.user)
+    const { data, error } = await supabase.auth.getUser()
+    if (error || !data.user) return null
+    return mapUser(data.user)
   } catch {
     return null
-  } finally {
-    clearTimeout(timer)
   }
 }
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [loading, setLoading] = useState(true)

@@ -14,7 +14,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useParams, useSearchParams, useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth"
-import { insforge } from "@/lib/insforge"
+import { supabase } from "@/lib/supabase"
 import { formatPrice } from "@/lib/format"
 import { derivePaymentStatus } from "@/lib/payments"
 import { startPayPalCheckoutAction } from "@/lib/payment-actions"
@@ -50,7 +50,7 @@ export default function PaymentPage() {
     // that does not belong to the signed-in user — no data leaks either way.
     ;(async () => {
       try {
-        const { data } = await insforge.database
+        const { data } = await supabase
           .from("orders")
           .select("id, total, status, payment_status, payment_method")
           .eq("id", orderId)

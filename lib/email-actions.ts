@@ -12,7 +12,7 @@
 // non-fatal result. Idempotency is enforced by lib/emails/sender.ts via the
 // email_logs unique key, so a refresh or retried request cannot re-send.
 
-import { createInsForgeServerClient } from "./insforge/server"
+import { createSupabaseServerClient } from "./supabase/server"
 import { sendTransactionalEmail } from "./emails/sender"
 import {
   orderCancellationEmail,
@@ -50,12 +50,12 @@ export async function sendOrderConfirmationEmailAction(
   orderId: string,
 ): Promise<EmailActionResult> {
   if (!orderId) return { ok: false, error: "Missing order id" }
-  const client = await createInsForgeServerClient()
-  const { data: authData } = await client.auth.getCurrentUser()
-  if (!authData?.user?.id) return { ok: false, error: "Not signed in" }
+  const client = await createSupabaseServerClient()
+  const { data: authData } = await client.auth.getUser()
+  if (!authData.user?.id) return { ok: false, error: "Not signed in" }
 
   // RLS (orders_select_own) guarantees only the order's owner can read it.
-  const { data: rows, error } = await client.database
+  const { data: rows, error } = await client
     .from("orders")
     .select("*")
     .eq("id", orderId)
@@ -84,11 +84,11 @@ export async function sendCancellationEmailAction(
   orderId: string,
 ): Promise<EmailActionResult> {
   if (!orderId) return { ok: false, error: "Missing order id" }
-  const client = await createInsForgeServerClient()
-  const { data: authData } = await client.auth.getCurrentUser()
-  if (!authData?.user?.id) return { ok: false, error: "Not signed in" }
+  const client = await createSupabaseServerClient()
+  const { data: authData } = await client.auth.getUser()
+  if (!authData.user?.id) return { ok: false, error: "Not signed in" }
 
-  const { data: rows, error } = await client.database
+  const { data: rows, error } = await client
     .from("orders")
     .select("*")
     .eq("id", orderId)

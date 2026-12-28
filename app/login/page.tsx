@@ -22,70 +22,69 @@ type View = "auth" | "verify" | "reset"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const RESEND_COOLDOWN_S = 60
 
-interface SdkError {
+interface AuthErrorLike {
   message?: string
   error?: string
-  nextActions?: string
   statusCode?: number
 }
 
 function isVerificationError(err: unknown): boolean {
   if (!err || typeof err !== "object") return false
-  const e = err as SdkError
+  const e = err as AuthErrorLike
+  const code = (e.error ?? "").toLowerCase()
   return (
-    e.statusCode === 403 ||
-    e.error === "FORBIDDEN" ||
-    /verif/i.test(e.error || "") ||
-    /verif/i.test(e.message || "") ||
-    /verif/i.test(e.nextActions || "")
+    code === "email_not_confirmed" ||
+    /not.?confirmed|verif/i.test(e.error || "") ||
+    /not.?confirmed|verif/i.test(e.message || "")
   )
 }
 
-// Maps InsForge SDK error envelopes to safe, user-facing messages. Never
+// Maps Supabase Auth error codes to safe, user-facing messages. Never
 // surfaces raw backend details to the user.
 function authErrorDisplay(err: unknown, fallback: string): string {
   if (!err || typeof err !== "object") return fallback
-  const e = err as SdkError
-  const code = e.error ?? ""
+  const e = err as AuthErrorLike
+  const code = (e.error ?? "").toLowerCase()
   if (isVerificationError(err)) {
     return "Please verify your email before signing in. Check your inbox for a verification code."
   }
   switch (code) {
-    case "AUTH_UNAUTHORIZED":
-    case "AUTH_INVALID_CREDENTIALS":
-    case "INVALID_CREDENTIALS":
+    case "invalid_credentials":
+    case "invalid_grant":
       return "Invalid email or password."
-    case "AUTH_EMAIL_EXISTS":
-    case "USER_ALREADY_EXISTS":
+    case "user_already_exists":
+    case "email_exists":
       return "An account with this email already exists. Try signing in instead."
-    case "ACCOUNT_NOT_FOUND":
-    case "USER_NOT_FOUND":
+    case "user_not_found":
       return "No account was found for that email."
-    case "TOO_MANY_REQUESTS":
-    case "RATE_LIMITED":
-    case "RATE_LIMIT":
+    case "over_request_rate_limit":
+    case "over_email_send_rate_limit":
+    case "rate_limit":
       return "Too many attempts. Please wait a moment and try again."
-    case "RESET_CODE_EXPIRED":
-    case "OTP_EXPIRED":
-    case "INVALID_INPUT":
-      if (/code|verif|otp|expired/i.test(e.message || "")) {
-        return "That code is invalid or has expired. Please request a new one."
-      }
-      return e.message || fallback
-    case "SESSION_EXPIRED":
-    case "TOKEN_INVALID":
-    case "INVALID_TOKEN":
+    case "otp_expired":
+    case "otp_disabled":
+    case "token_has_expired":
+    case "invalid_token":
+    case "bad_code_verifier":
+      return "That code is invalid or has expired. Please request a new one."
+    case "weak_password":
+      return "Password is too weak. Use at least 6 characters."
+    case "same_password":
+      return "Choose a password you haven't used before."
+    case "email_address_invalid":
+      return "Enter a valid email."
+    case "signup_disabled":
+      return "New account sign-ups are currently unavailable."
+    case "provider_disabled":
+      return "Google sign-in is not configured yet. Please use email and password."
+    case "session_not_found":
+    case "bad_jwt":
+    case "refresh_token_not_found":
       return "Your session has expired. Please sign in again."
-    case "NETWORK_ERROR":
-      return "Network error. Please check your connection and try again."
-    case "UNEXPECTED_ERROR":
-    case "UNKNOWN":
-      return "Something went wrong. Please try again."
     default:
       break
   }
   if (e.statusCode === 429) return "Too many attempts. Please wait a moment and try again."
-  if (e.statusCode === 401) return "Invalid email or password."
   if (typeof e.statusCode === "number" && e.statusCode >= 500)
     return "Something went wrong on our end. Please try again shortly."
   if (e.message && !/^unknown/i.test(e.message)) return e.message

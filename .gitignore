@@ -47,7 +47,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# InsForge & AI agent skills
+# AI agent skills & local tooling
 .insforge
 .agent
 .agents

@@ -11,7 +11,8 @@ interface ProductPageProps {
 }
 
 // Pre-render every product in the active catalogue; unknown ids -> real 404.
-// (Imported products become available after re-running import-listings + build.)
+// (Products added to Supabase should also be mirrored in lib/generated-products.ts
+// until the catalogue is fully database-driven.)
 export async function generateStaticParams() {
   const { PRODUCTS } = await import("@/lib/catalogue")
   return PRODUCTS.map((p) => ({ id: p.id }))

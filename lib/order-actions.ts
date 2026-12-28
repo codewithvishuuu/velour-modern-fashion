@@ -11,13 +11,13 @@
 //   4. inserts the pending/unpaid order via the admin key with the
 //      server-authenticated user_id.
 //
-// Combined with the dropped `orders_insert_own` RLS policy
-// (migrations/20260824230000), no authenticated client can insert an order
+// Combined with the absence of any client INSERT policy on `orders`
+// (see supabase/schema.sql), no authenticated client can insert an order
 // row directly, so forged totals are impossible at the API surface AND are
 // ignored by construction on the trusted path.
 
-import { createAdminClient } from "@insforge/sdk"
-import { createInsForgeServerClient } from "./insforge/server"
+import { createSupabaseAdminClient } from "./supabase/admin"
+import { createSupabaseServerClient } from "./supabase/server"
 import { shippingFor } from "./order-pricing"
 
 // Product ids in this catalogue are URL slugs (e.g. "silk-slip-dress").
@@ -67,9 +67,9 @@ export async function createOrderAction(input: {
 }): Promise<CreateOrderResult> {
   // 1. Authenticate. The order always belongs to the SERVER-verified user,
   //    never to a client-supplied user_id.
-  const client = await createInsForgeServerClient()
-  const { data: authData } = await client.auth.getCurrentUser()
-  const uid = authData?.user?.id
+  const client = await createSupabaseServerClient()
+  const { data: authData } = await client.auth.getUser()
+  const uid = authData.user?.id
   if (!uid) return { ok: false, error: "Please sign in to continue." }
 
   // 2. Validate item REFERENCES only (no money values are accepted).
@@ -117,11 +117,8 @@ export async function createOrderAction(input: {
   }
 
   // 3. Fetch authoritative prices from the database (admin read).
-  const admin = createAdminClient({
-    baseUrl: process.env.NEXT_PUBLIC_INSFORGE_BASE_URL,
-    apiKey: process.env.INSFORGE_API_KEY ?? "",
-  })
-  const { data: products, error: productsError } = await admin.database
+  const admin = createSupabaseAdminClient()
+  const { data: products, error: productsError } = await admin
     .from("products")
     .select("id, name, price, images")
     .in("id", [...new Set([...wanted.values()].map((w) => w.productId))])
@@ -163,7 +160,7 @@ export async function createOrderAction(input: {
   // 5. Insert the pending/unpaid order via the admin key. Direct client
   //    inserts are blocked by RLS (orders_insert_own was dropped); the
   //    user_id here is the server-authenticated caller, never client input.
-  const { data: inserted, error: insertError } = await admin.database
+  const { data: inserted, error: insertError } = await admin
     .from("orders")
     .insert({
       user_id: uid,
@@ -178,12 +175,12 @@ export async function createOrderAction(input: {
       shipping_address: { address, apartment, city, state, zip, country },
     })
     .select("id")
-  if (insertError) {
-    console.error("[velour] order creation failed", insertError.message ?? "")
+    .single()
+  if (insertError || !inserted?.id) {
+    console.error("[velour] order creation failed", insertError?.message ?? "")
     return { ok: false, error: "Order could not be created. Please try again." }
   }
-  const created = Array.isArray(inserted) ? inserted[0] : inserted
-  const orderId = created?.id
+  const orderId = inserted.id
   if (!orderId) {
     return { ok: false, error: "Order could not be created. Please try again." }
   }

@@ -12,7 +12,7 @@ import {
 } from "react"
 import { PRODUCTS } from "./catalogue"
 import type { Product } from "./data"
-import { insforge } from "./insforge"
+import { supabase } from "./supabase"
 import { useAuth } from "./auth"
 
 // Re-exported so existing client imports keep working; the canonical
@@ -117,7 +117,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         for (const key of prev.keys()) {
           if (!nextMap.has(key)) {
             const [productId, size] = key.split("::")
-            await insforge.database
+            await supabase
               .from("carts")
               .delete()
               .eq("user_id", userId)
@@ -131,16 +131,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           if (before === qty) continue
           const [productId, size] = key.split("::")
           if (before === undefined) {
-            const res = await insforge.database.from("carts").insert({
+            const res = await supabase.from("carts").insert({
               user_id: userId,
               product_id: productId,
               size,
               quantity: qty,
             })
             // Lost an insert race (row already exists) — align the quantity.
-            const err = res?.error as { statusCode?: number; message?: string } | null
-            if (err && (err.statusCode === 409 || /duplicate|conflict/i.test(err.message ?? ""))) {
-              await insforge.database
+            const err = res?.error as { code?: string; message?: string } | null
+            if (err && (err.code === "23505" || /duplicate|conflict/i.test(err.message ?? ""))) {
+              await supabase
                 .from("carts")
                 .update({ quantity: qty, updated_at: new Date().toISOString() })
                 .eq("user_id", userId)
@@ -148,7 +148,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
                 .eq("size", size)
             }
           } else {
-            await insforge.database
+            await supabase
               .from("carts")
               .update({ quantity: qty, updated_at: new Date().toISOString() })
               .eq("user_id", userId)
@@ -181,7 +181,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           // Block write-through until the initial merge has completed so the
           // empty pre-reload baseline can't cause redundant inserts (409).
           mergingRef.current = true
-          const { data } = await insforge.database
+          const { data } = await supabase
             .from("carts")
             .select("*")
             .order("updated_at", { ascending: true })

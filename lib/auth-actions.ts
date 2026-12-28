@@ -1,42 +1,31 @@
 "use server"
 
-// Server actions for all InsForge auth mutations. Auth mutations must run on
-// the server (createAuthActions / createServerClient) so the httpOnly refresh
-// cookie and the JS-readable access-token cookie are set on this app's own
-// domain. Client components only ever call these actions and read the result.
+// Server actions for all Supabase auth mutations. Auth mutations run on the
+// server so @supabase/ssr writes the session cookies on this app's own domain.
+// Client components only call these actions and read the result.
 
 import { cookies } from "next/headers"
-import { createAuthActions } from "@insforge/sdk/ssr"
-import { createInsForgeServerClient } from "./insforge/server"
-
-const baseUrl = process.env.NEXT_PUBLIC_INSFORGE_BASE_URL
-const anonKey = process.env.NEXT_PUBLIC_INSFORGE_ANON_KEY
+import { createSupabaseServerClient } from "./supabase/server"
 
 interface SdkErrorLike {
   message?: string
   error?: string
   statusCode?: number
-  nextActions?: string
 }
 
 function serializeError(err: unknown): SdkErrorLike | null {
   if (!err || typeof err !== "object") return null
   const e = err as {
     message?: string
-    error?: string
-    statusCode?: number
-    nextActions?: string
+    code?: string
+    name?: string
+    status?: number
   }
   return {
     message: e.message,
-    error: e.error,
-    statusCode: e.statusCode,
-    nextActions: e.nextActions,
+    error: e.code ?? e.name,
+    statusCode: e.status,
   }
-}
-
-async function authActions() {
-  return createAuthActions({ baseUrl, anonKey, cookies: await cookies() })
 }
 
 export async function signUpAction(input: {
@@ -45,26 +34,43 @@ export async function signUpAction(input: {
   name?: string
   redirectTo?: string
 }) {
-  const auth = await authActions()
-  const { data, error } = await auth.signUp(input)
-  return { data, error: serializeError(error) }
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.signUp({
+    email: input.email,
+    password: input.password,
+    options: {
+      data: { name: input.name ?? "", full_name: input.name ?? "" },
+      emailRedirectTo: input.redirectTo,
+    },
+  })
+  if (error) return { data: null, error: serializeError(error) }
+  return {
+    data: {
+      user: data.user
+        ? { id: data.user.id, email: data.user.email ?? "" }
+        : null,
+      requireEmailVerification: !data.session,
+    },
+    error: null,
+  }
 }
 
-// Starts the Google OAuth (PKCE) flow server-side so the code verifier never
-// touches client JavaScript. Returns the provider URL for the browser to
-// navigate to; the callback route completes the exchange and sets the
-// standard InsForge auth cookies (same session architecture as email/password).
+// Starts the Google OAuth (PKCE) flow server-side. @supabase/ssr stores the
+// PKCE verifier in an httpOnly cookie; the callback route exchanges the code.
 export async function initiateGoogleOAuthAction(input: {
   redirectTo: string
   next?: string
 }) {
   const cookieStore = await cookies()
-  const auth = await authActions()
-  const { data, error } = await auth.signInWithOAuth("google", {
-    redirectTo: input.redirectTo,
-    skipBrowserRedirect: true,
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: input.redirectTo,
+      skipBrowserRedirect: true,
+    },
   })
-  if (error || !data?.url || !data.codeVerifier) {
+  if (error || !data?.url) {
     return {
       url: null,
       error: serializeError(error ?? new Error("Could not start Google sign-in")),
@@ -72,15 +78,6 @@ export async function initiateGoogleOAuthAction(input: {
   }
 
   const isProd = process.env.NODE_ENV === "production"
-  cookieStore.set("insforge_code_verifier", data.codeVerifier, {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 600,
-  })
-  // Remember the post-login destination outside the redirect URI so the
-  // backend can append its own query parameters safely.
   if (input.next && input.next.startsWith("/") && !input.next.startsWith("//")) {
     cookieStore.set("velour_oauth_next", input.next, {
       httpOnly: true,
@@ -94,29 +91,47 @@ export async function initiateGoogleOAuthAction(input: {
 }
 
 export async function signInAction(input: { email: string; password: string }) {
-  const auth = await authActions()
-  const { data, error } = await auth.signInWithPassword(input)
-  return { data, error: serializeError(error) }
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.signInWithPassword(input)
+  if (error) return { data: null, error: serializeError(error) }
+  return {
+    data: {
+      user: data.user ? { id: data.user.id, email: data.user.email ?? "" } : null,
+    },
+    error: null,
+  }
 }
 
 export async function signOutAction() {
-  const auth = await authActions()
-  const { error } = await auth.signOut()
+  const supabase = await createSupabaseServerClient()
+  const { error } = await supabase.auth.signOut()
   return { error: serializeError(error) }
 }
 
 export async function verifyEmailAction(input: { email: string; otp: string }) {
-  const auth = await authActions()
-  const { data, error } = await auth.verifyEmail(input)
-  return { data, error: serializeError(error) }
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: input.email,
+    token: input.otp,
+    type: "signup",
+  })
+  if (error) return { data: null, error: serializeError(error) }
+  return {
+    data: { user: data.user ? { id: data.user.id, email: data.user.email ?? "" } : null },
+    error: null,
+  }
 }
 
 export async function resendVerificationEmailAction(input: {
   email: string
   redirectTo?: string
 }) {
-  const client = await createInsForgeServerClient()
-  const { data, error } = await client.auth.resendVerificationEmail(input)
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.resend({
+    type: "signup",
+    email: input.email,
+    options: { emailRedirectTo: input.redirectTo },
+  })
   return { data, error: serializeError(error) }
 }
 
@@ -124,31 +139,48 @@ export async function sendResetPasswordEmailAction(input: {
   email: string
   redirectTo?: string
 }) {
-  const client = await createInsForgeServerClient()
-  const { data, error } = await client.auth.sendResetPasswordEmail(input)
-  return { data, error: serializeError(error) }
+  const supabase = await createSupabaseServerClient()
+  const { error } = await supabase.auth.resetPasswordForEmail(input.email, {
+    redirectTo: input.redirectTo,
+  })
+  return { data: null, error: serializeError(error) }
 }
 
 export async function exchangeResetPasswordTokenAction(input: {
   email: string
   code: string
 }) {
-  const client = await createInsForgeServerClient()
-  const { data, error } = await client.auth.exchangeResetPasswordToken(input)
-  return { data, error: serializeError(error) }
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: input.email,
+    token: input.code,
+    type: "recovery",
+  })
+  if (error || !data.user) {
+    return {
+      data: null,
+      error: serializeError(error ?? new Error("Invalid or expired reset code")),
+    }
+  }
+  return { data: { token: "verified" }, error: null }
 }
 
 export async function resetPasswordAction(input: {
   newPassword: string
   otp: string
 }) {
-  const client = await createInsForgeServerClient()
-  const { data, error } = await client.auth.resetPassword(input)
-  return { data, error: serializeError(error) }
+  if (!input.otp) {
+    return { data: null, error: { message: "Reset session missing. Request a new code." } }
+  }
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.updateUser({
+    password: input.newPassword,
+  })
+  return { data: data.user ? { user: { id: data.user.id } } : null, error: serializeError(error) }
 }
 
 export async function updateProfileAction(fields: Record<string, unknown>) {
-  const client = await createInsForgeServerClient()
-  const { data, error } = await client.auth.setProfile(fields)
-  return { data, error: serializeError(error) }
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.updateUser({ data: fields })
+  return { data: data.user ? { user: { id: data.user.id } } : null, error: serializeError(error) }
 }

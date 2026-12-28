@@ -6,11 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "import-listings": "node scripts/import-listings.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@insforge/sdk": "^1.5.2",
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.58.0",
     "next": "16.3.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -22,7 +22,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.2",
-    "puppeteer-core": "^25.8.0",
     "typescript": "^5"
   }
 }

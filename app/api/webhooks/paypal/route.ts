@@ -11,13 +11,13 @@
 //
 // MANUAL CONFIGURATION REQUIRED (documented, not pretend-configured):
 //  1. Create a webhook in the PayPal developer dashboard pointing to
-//     https://n5qeuai3.insforge.site/api/webhooks/paypal
+//     https://<your-domain>/api/webhooks/paypal
 //     subscribed to at least: PAYMENT.CAPTURE.COMPLETED.
 //  2. Copy its webhook ID into deployment env var PAYPAL_WEBHOOK_ID.
 //  Until PAYPAL_WEBHOOK_ID is set, this endpoint rejects all events.
 
 import { NextResponse } from "next/server"
-import { createAdminClient } from "@insforge/sdk"
+import { createSupabaseAdminClient } from "@/lib/supabase/admin"
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -125,11 +125,8 @@ export async function POST(request: Request) {
 
     if (UUID_RE.test(orderId) && captureId && captureAmount && captureCurrency) {
       try {
-        const admin = createAdminClient({
-          baseUrl: process.env.NEXT_PUBLIC_INSFORGE_BASE_URL,
-          apiKey: process.env.INSFORGE_API_KEY ?? "",
-        })
-        const { data: rows } = await admin.database
+        const admin = createSupabaseAdminClient()
+        const { data: rows } = await admin
           .from("orders")
           .select("id, total, status, payment_status")
           .eq("id", orderId)
@@ -147,7 +144,7 @@ export async function POST(request: Request) {
         ) {
           // Admin write (no JWT) intentionally bypasses user transition rules;
           // the WHERE clause below is the safety boundary. Idempotent by design.
-          const { error } = await admin.database
+          const { error } = await admin
             .from("orders")
             .update({
               status: "confirmed",

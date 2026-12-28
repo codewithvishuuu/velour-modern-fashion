@@ -21,8 +21,8 @@
 // All PayPal failures leave the VELOUR order pending/unpaid.
 
 import { headers } from "next/headers"
-import { createAdminClient } from "@insforge/sdk"
-import { createInsForgeServerClient } from "./insforge/server"
+import { createSupabaseAdminClient } from "./supabase/admin"
+import { createSupabaseServerClient } from "./supabase/server"
 import {
   capturePayPalOrder,
   createPayPalOrder,
@@ -36,10 +36,7 @@ import {
 // touched. There is deliberately NO RPC or policy that lets end users write
 // these fields themselves.
 function paymentAdminClient() {
-  return createAdminClient({
-    baseUrl: process.env.NEXT_PUBLIC_INSFORGE_BASE_URL,
-    apiKey: process.env.INSFORGE_API_KEY ?? "",
-  })
+  return createSupabaseAdminClient()
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -56,13 +53,13 @@ interface OrderRow {
 async function loadOwnOrder(
   orderId: string,
 ): Promise<{ ok: true; order: OrderRow } | { ok: false; error: string }> {
-  const client = await createInsForgeServerClient()
-  const { data: authData } = await client.auth.getCurrentUser()
-  if (!authData?.user?.id) return { ok: false, error: "Please sign in to continue." }
+  const client = await createSupabaseServerClient()
+  const { data: authData } = await client.auth.getUser()
+  if (!authData.user?.id) return { ok: false, error: "Please sign in to continue." }
 
   // RLS (orders_select_own) makes this return an empty result for any order
   // that is not owned by the signed-in user.
-  const { data: rows, error } = await client.database
+  const { data: rows, error } = await client
     .from("orders")
     .select("id, total, status, payment_status, payment_method, paypal_order_id")
     .eq("id", orderId)
@@ -130,7 +127,7 @@ export async function startPayPalCheckoutAction(
   // Link the PayPal order to this VELOUR order (guarded write; ownership and
   // eligibility were verified above via the RLS read).
   const admin = paymentAdminClient()
-  const { error: linkError } = await admin.database
+  const { error: linkError } = await admin
     .from("orders")
     .update({ paypal_order_id: result.paypalOrderId, paypal_capture_id: null, payment_verified_at: null })
     .eq("id", orderId)
@@ -193,7 +190,7 @@ export async function capturePayPalPaymentAction(
     // Guarded write: only a pending/unpaid order can transition, so repeated
     // captures or webhook races are no-ops. Ownership was verified above.
     const admin = paymentAdminClient()
-    const { data: updated, error: updError } = await admin.database
+    const { data: updated, error: updError } = await admin
       .from("orders")
       .update({
         status: "confirmed",

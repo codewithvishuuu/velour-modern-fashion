@@ -170,10 +170,10 @@ export default function CheckoutPage() {
         .then((emailRes) => {
           if (emailRes && !emailRes.ok) {
             if (emailRes.code === "EMAIL_SERVICE_UNAVAILABLE") {
-              // Known InsForge plan limitation — expected, non-blocking.
+              // Email provider not configured - expected, non-blocking.
               // The order/payment flow is complete; email is best-effort only.
               console.info(
-                `[velour] confirmation email for ${res.orderId} not sent: email service unavailable on current plan. Order is unaffected.`,
+                `[velour] confirmation email for ${res.orderId} not sent: email service not configured. Order is unaffected.`,
               )
             } else {
               console.error(

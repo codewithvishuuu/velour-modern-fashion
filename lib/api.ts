@@ -1,11 +1,13 @@
-// lib/api.ts — Product API backed by the InsForge products table.
+// lib/api.ts - Product API backed by the Supabase products table.
 // Preserves the original mock-API function signatures and behavior.
 //
-// Products are PUBLIC data (RLS: products_public_read for anon + auth), so
-// this module uses the anon-keyed public client — safe in both Server
-// Components (SSG) and Client Components.
+// Products are PUBLIC data (RLS: public read for anon + authenticated), so
+// this module uses the anon-keyed public client - safe in both Server
+// Components (SSG) and Client Components. Falls back to the committed local
+// catalogue when Supabase is not configured or unreachable (offline builds).
 
-import { publicInsforge } from "./insforge/public"
+import { getPublicSupabaseClient } from "./supabase/public"
+import { PRODUCTS as LOCAL_PRODUCTS } from "./catalogue"
 import type { Product } from "./data"
 import { SUBCATEGORY_ORDER } from "./data"
 
@@ -96,12 +98,22 @@ function sortProducts(products: Product[], sort: SortKey = "featured"): Product[
 }
 
 async function fetchAllProducts(): Promise<Product[]> {
-  const { data, error } = await publicInsforge.database
-    .from("products")
-    .select("*")
-    .order("created_at", { ascending: true })
-  if (error) throw error instanceof Error ? error : new Error(String(error))
-  return (data ?? []).map(mapRow)
+  const client = getPublicSupabaseClient()
+  if (!client) return LOCAL_PRODUCTS
+  try {
+    const { data, error } = await client
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: true })
+    if (error) throw error
+    return data && data.length > 0 ? data.map((row) => mapRow(row as ProductRow)) : LOCAL_PRODUCTS
+  } catch (err) {
+    console.warn(
+      "[velour] Supabase product read failed; using local catalogue:",
+      err instanceof Error ? err.message : String(err),
+    )
+    return LOCAL_PRODUCTS
+  }
 }
 
 /** Fetch a filtered / sorted / searched list of products. */
@@ -125,24 +137,16 @@ export async function getProducts({
 }
 
 export async function getProductById(id: string): Promise<Product | undefined> {
-  const { data, error } = await publicInsforge.database
-    .from("products")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle()
-  if (error) throw error instanceof Error ? error : new Error(String(error))
-  return data ? mapRow(data as ProductRow) : undefined
+  const products = await fetchAllProducts()
+  return products.find((p) => p.id === id)
 }
 
 /** Fetch multiple products by id (used to re-read authoritative prices). */
 export async function getProductsByIds(ids: string[]): Promise<Product[]> {
   if (ids.length === 0) return []
-  const { data, error } = await publicInsforge.database
-    .from("products")
-    .select("*")
-    .in("id", ids)
-  if (error) throw error instanceof Error ? error : new Error(String(error))
-  return (data ?? []).map(mapRow)
+  const wanted = new Set(ids)
+  const products = await fetchAllProducts()
+  return products.filter((p) => wanted.has(p.id))
 }
 
 export async function getFeatured(limit?: number): Promise<Product[]> {
