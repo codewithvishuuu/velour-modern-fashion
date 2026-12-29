@@ -432,7 +432,7 @@ textarea {
 .brand-logo {
   display: inline-block;
   width: var(--logo-width, 168px);
-  aspect-ratio: 248 / 44;
+  aspect-ratio: 204 / 44;
   flex-shrink: 0;
   background-color: currentColor;
   -webkit-mask: url("/logo.svg") center / contain no-repeat;
