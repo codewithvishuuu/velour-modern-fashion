@@ -245,6 +245,14 @@ grant select, update on table public.orders to authenticated;
 revoke all on table public.email_logs from anon, authenticated;
 revoke all on table public.cart_abandonments from anon, authenticated;
 
+-- The service role bypasses RLS but still needs explicit SQL privileges.
+grant usage on schema public to service_role;
+grant all on table public.products to service_role;
+grant all on table public.carts to service_role;
+grant all on table public.orders to service_role;
+grant all on table public.email_logs to service_role;
+grant all on table public.cart_abandonments to service_role;
+
 -- ---------------------------------------------------------------------------
 -- Storage: public-read bucket for product imagery
 --

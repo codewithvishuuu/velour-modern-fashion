@@ -1,10 +1,10 @@
 # Supabase SQL (schema/seed) is applied in Supabase, not bundled with the
-# Next.js deployment.
-supabase/
+# Next.js deployment. Anchored to the repo root so lib/supabase/ is still uploaded.
+/supabase/
 
 # Local QA/debug/test scripts. Never used at runtime or during `next build`.
-scripts/
+/scripts/
 
 # Local import source data (CSVs + raw product images, ~34 MB).
 # No runtime application code reads from it.
-incoming/
+/incoming/
