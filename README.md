@@ -33,28 +33,38 @@ A production-ready fashion e-commerce application built with Next.js, Supabase, 
 
 ## Architecture
 
-VELOUR uses a single Next.js repository deployed on Vercel. The frontend is rendered by the App Router, while backend work runs in Server Actions and API route handlers. Supabase provides the managed Postgres database, authentication, and file storage.
+The repository is split into a `frontend/` folder deployed on Vercel and a `backend/` folder containing the Supabase database definitions. In production, Vercel runs the Next.js App Router pages and server-side API routes; Supabase provides managed Postgres, authentication, and file storage.
 
 ```text
-app/                      Next.js App Router pages and API routes
-  api/
-    auth/callback/        Supabase OAuth PKCE callback
-    search/               Catalogue search endpoint
-    webhooks/paypal/      PayPal webhook verification
-    cron/abandoned-cart/  Protected abandoned-cart reminder job
-components/               Reusable UI components
-lib/                      Auth, cart, pricing, payments, email, catalogue logic
-  supabase/               Browser, server, admin, and public Supabase clients
-public/                   Product imagery and static assets
-supabase/
-  schema.sql              Tables, RLS policies, trigger, storage bucket
-  seed.sql                Starter product catalogue
-proxy.ts                  Supabase session refresh
+.
+├── frontend/                     Next.js app — Vercel Root Directory
+│   ├── app/                      App Router pages and layouts
+│   │   └── api/                  Server route handlers
+│   │       ├── auth/callback/    Supabase OAuth PKCE callback
+│   │       ├── search/           Catalogue search endpoint
+│   │       ├── webhooks/paypal/  PayPal webhook verification
+│   │       └── cron/abandoned-cart/  Protected reminder job
+│   ├── components/               Reusable UI components
+│   ├── lib/                      Auth, cart, pricing, payments, email, catalogue
+│   │   └── supabase/             Browser, server, admin, and public clients
+│   ├── public/                   Static assets and product imagery
+│   ├── proxy.ts                  Supabase session refresh
+│   ├── next.config.ts            Next.js image configuration
+│   ├── package.json              Frontend dependencies and scripts
+│   └── vercel.json               Vercel Cron schedule
+├── backend/
+│   └── supabase/
+│       ├── schema.sql            Tables, RLS policies, trigger, storage bucket
+│       └── seed.sql              Starter product catalogue
+├── docs/                         Screenshots and documentation assets
+├── .gitignore
+├── README.md
+└── LICENSE
 ```
 
-**Frontend:** `app/`, `components/`, and `public/`
+**Frontend (`frontend/`):** Next.js App Router UI, API route handlers, server actions, Supabase clients, static assets, and deployment configuration.
 
-**Backend:** `app/api/`, Server Actions in `lib/`, `lib/supabase/`, and the SQL files in `supabase/`
+**Backend (`backend/`):** Supabase SQL definitions for the database schema, Row Level Security, storage bucket, and seed data. Apply these in the Supabase SQL Editor; they are not bundled with the Vercel deployment.
 
 Privileged operations such as pricing, payment confirmation, and email delivery run only in server-side modules using the Supabase service-role key. Browser code uses the public anon key and is constrained by Row Level Security.
 
@@ -64,20 +74,20 @@ Requirements: Node.js 20+, npm, and a Supabase project.
 
 ```bash
 git clone https://github.com/codewithvishuuu/velour-modern-fashion.git
-cd velour-modern-fashion
+cd velour-modern-fashion/frontend
 npm install
 cp .env.example .env.local
 ```
 
-Fill in `.env.local`, then initialize Supabase:
+Fill in `frontend/.env.local`, then initialize Supabase from the repository root:
 
 1. Create a project at [supabase.com/dashboard](https://supabase.com/dashboard).
-2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/seed.sql`.
+2. In the SQL Editor, run `backend/supabase/schema.sql`, then `backend/supabase/seed.sql`.
 3. In Authentication → Providers, enable Email and set the OTP length to 6.
 4. In Authentication → Email Templates, include `{{ .Token }}` in the confirm-signup and reset-password templates.
-5. Copy the project URL, anon key, and service-role key into `.env.local`.
+5. Copy the project URL, anon key, and service-role key into `frontend/.env.local`.
 
-Start the development server:
+Start the development server from `frontend/`:
 
 ```bash
 npm run dev
@@ -85,7 +95,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Available scripts:
+Available scripts (run inside `frontend/`):
 
 | Command | Purpose |
 | --- | --- |
@@ -96,7 +106,7 @@ Available scripts:
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` and configure the same variables in Vercel for production.
+Copy `frontend/.env.example` to `frontend/.env.local` and configure the same variables in Vercel for production.
 
 | Variable | Scope | Purpose |
 | --- | --- | --- |
@@ -117,10 +127,13 @@ Copy `.env.example` to `.env.local` and configure the same variables in Vercel f
 The live site runs on Vercel:
 
 - Production URL: [https://velour-modern-fashion.vercel.app](https://velour-modern-fashion.vercel.app)
+- **Vercel Root Directory: `frontend`** (Project Settings → Build & Deployment → Root Directory)
 - PayPal webhook: `https://velour-modern-fashion.vercel.app/api/webhooks/paypal` (`PAYMENT.CAPTURE.COMPLETED`)
 - Supabase Auth Site URL: `https://velour-modern-fashion.vercel.app`
 - Supabase redirect URL: `https://velour-modern-fashion.vercel.app/api/auth/callback`
-- Vercel Cron: `GET /api/cron/abandoned-cart` daily at 09:00 UTC
+- Vercel Cron: `GET /api/cron/abandoned-cart` daily at 09:00 UTC (from `frontend/vercel.json`)
+
+> **Required when deploying this structure:** set Vercel's Root Directory to `frontend` before the next deployment so Vercel finds `package.json`, `vercel.json`, and the Next.js app. The `backend/supabase` SQL files stay in the repository for Supabase and are not part of the Vercel build.
 
 ## License
 

@@ -1,5 +1,6 @@
-# Supabase SQL (schema/seed) is applied in Supabase, not bundled with the
-# Next.js deployment. Anchored to the repo root so lib/supabase/ is still uploaded.
+# Vercel's Root Directory is frontend/. Backend SQL lives in ../backend/supabase
+# and stays outside the deployment. Anchored paths still protect against local
+# folders with these names being uploaded from frontend/.
 /supabase/
 
 # Local QA/debug/test scripts. Never used at runtime or during `next build`.

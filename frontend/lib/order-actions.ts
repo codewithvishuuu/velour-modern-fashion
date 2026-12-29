@@ -12,7 +12,7 @@
 //      server-authenticated user_id.
 //
 // Combined with the absence of any client INSERT policy on `orders`
-// (see supabase/schema.sql), no authenticated client can insert an order
+// (see backend/supabase/schema.sql), no authenticated client can insert an order
 // row directly, so forged totals are impossible at the API surface AND are
 // ignored by construction on the trusted path.
 

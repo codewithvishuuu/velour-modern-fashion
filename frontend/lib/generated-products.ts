@@ -1,6 +1,6 @@
 // AUTO-GENERATED FILE — do not edit by hand.
 // Regenerated from the local (unpublished) import tooling; served as the
-// offline fallback catalogue and mirrored into Supabase by supabase/seed.sql.
+// offline fallback catalogue and mirrored into Supabase by backend/supabase/seed.sql.
 
 import type { Product } from "./data"
 

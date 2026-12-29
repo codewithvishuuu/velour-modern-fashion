@@ -1,5 +1,5 @@
 -- VELOUR — Supabase schema (Postgres, Auth, Storage).
--- Apply in the Supabase SQL Editor (or `supabase db push`) on a fresh project.
+-- Apply in the Supabase SQL Editor (from backend/supabase/schema.sql) on a fresh project.
 -- The script is re-runnable: tables use IF NOT EXISTS, and policies, functions
 -- and triggers are replaced.
 

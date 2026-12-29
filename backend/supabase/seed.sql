@@ -1,5 +1,5 @@
 -- Seed the public.products table from the committed catalogue
--- (lib/generated-products.ts). Apply after supabase/schema.sql.
+-- (frontend/lib/generated-products.ts). Apply after backend/supabase/schema.sql.
 -- Safe to re-run: rows are upserted by id.
 
 insert into public.products

@@ -1,24 +1,24 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.*
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions
 
 # testing
-/coverage
+frontend/coverage/
 
 # next.js
-/.next/
-/out/
+frontend/.next/
+frontend/out/
 
 # production
-/build
+frontend/build/
 
 # misc
 .DS_Store
@@ -33,19 +33,22 @@ yarn-error.log*
 # env files - real values never committed; example template is public
 .env*
 !.env.example
+frontend/.env.local
+frontend/.env.*.local
+!frontend/.env.example
 
 # vercel
-.vercel
+frontend/.vercel/
 
 # local import source data (~34 MB raw CSVs + product images)
 /incoming/
 
-# internal QA/E2E tooling — not for public release
+# internal QA/E2E tooling - not for public release
 /scripts/
 
 # typescript
-*.tsbuildinfo
-next-env.d.ts
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
 
 # AI agent skills & local tooling
 .insforge
@@ -61,4 +64,3 @@ next-env.d.ts
 .roo
 .trae
 .windsurf
-
