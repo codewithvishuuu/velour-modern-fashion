@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { FacebookIcon, InstagramIcon, PinterestIcon } from "./Icons"
+import BrandLogo from "./BrandLogo"
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -42,7 +43,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <p className="footer__logo">VELOUR</p>
+            <BrandLogo className="footer__logo" />
             <p className="footer__tagline">
               Premium modern fashion for men and women. Considered design, honest
               fabrics, lasting silhouettes.

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" role="img" aria-labelledby="velour-logo-title">
+  <title id="velour-logo-title">VELOUR</title>
+
+  <!-- Monogram: tailored solid stroke paired with a fine hairline echo -->
+  <g fill="currentColor">
+    <path d="M4 6H10.4L24 38H20.6Z" />
+    <path d="M57 11H59.6L68 30L76.4 11H79L68 33.8Z" />
+  </g>
+  <path
+    d="M24 38L40 6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.1"
+    stroke-linecap="square"
+  />
+
+  <!-- Wordmark -->
+  <g
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  >
+    <path d="M108 12H96V32H108M96 22H106" />
+    <path d="M125 12V32H137" />
+    <ellipse cx="163" cy="22" rx="9" ry="10" />
+    <path d="M189 12V24A8 8 0 0 0 205 24V12" />
+    <path d="M222 32V12H232A5 5 0 0 1 232 22H222M232 22L240 32" />
+  </g>
+</svg>

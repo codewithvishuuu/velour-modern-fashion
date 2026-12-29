@@ -8,6 +8,7 @@ import { useCart } from "@/lib/store"
 import { useAuth } from "@/lib/auth"
 import SearchOverlay from "./SearchOverlay"
 import CartDrawer from "./CartDrawer"
+import BrandLogo from "./BrandLogo"
 
 const NAV_LINKS = [
   { href: "/women", label: "Women" },
@@ -96,7 +97,7 @@ export default function Navbar() {
           </div>
 
           <Link href="/" className="navbar__logo" aria-label="VELOUR home">
-            VELOUR
+            <BrandLogo />
           </Link>
 
           <div className="navbar__icons">
@@ -160,7 +161,7 @@ export default function Navbar() {
         aria-hidden={!drawerOpen}
       >
         <div className="drawer__head">
-          <span className="drawer__logo">VELOUR</span>
+          <BrandLogo className="drawer__logo" />
           <button
             type="button"
             className="icon-btn"
